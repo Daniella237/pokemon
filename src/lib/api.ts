@@ -1,8 +1,9 @@
 import type { ApiTypesResponse, Pokemon } from "@/types/pokemon";
 
+const API = "https://nestjs-pokedex-api.vercel.app";
+
 function apiRoot() {
-  const url = process.env.NEXT_PUBLIC_API_URL;
-  if (!url) throw new Error("Ajoute NEXT_PUBLIC_API_URL dans .env.local");
+  const url = process.env.NEXT_PUBLIC_API_URL?.trim() || API;
   return url.replace(/\/$/, "");
 }
 
